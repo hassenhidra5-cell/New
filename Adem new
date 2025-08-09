@@ -1,0 +1,16 @@
+imo-clone-app/
+├── backend/
+│   ├── models/
+│   ├── routes/
+│   ├── middleware/
+│   ├── server.js
+│   └── .env.example
+├── frontend/
+│   ├── public/
+│   │   └── filters/
+│   ├── src/
+│   │   ├── components/
+│   │   └── App.js
+│   └── .env.example
+├── README.md
+└── DEPLOYMENT_GUIDE.md
