@@ -1,0 +1,4 @@
+127.0.0.1 - - [13/Aug/2025 22:07:10] "GET /api/rides HTTP/1.1" 200 -
+127.0.0.1 - - [13/Aug/2025 22:08:04] "GET /api/rides HTTP/1.1" 200 -
+127.0.0.1 - - [13/Aug/2025 22:10:17] "GET /api/rides HTTP/1.1" 200 -
+127.0.0.1 - - [13/Aug/2025 22:10:17] "POST /api/rides/request HTTP/1.1" 201 -
