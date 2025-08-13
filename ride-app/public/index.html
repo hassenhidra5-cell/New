@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>Ride App</title>
+	<style>
+		body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Noto Sans', sans-serif; margin: 24px; }
+		section { margin-bottom: 24px; }
+		input, button { padding: 8px 10px; font-size: 14px; }
+		input { width: 220px; }
+		label { display: block; margin: 6px 0 4px; }
+		.card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+		.list { display: grid; gap: 12px; }
+		.badge { padding: 3px 8px; border-radius: 999px; background: #eee; font-size: 12px; }
+		code { background: #f6f8fa; padding: 2px 4px; border-radius: 4px; }
+	</style>
+</head>
+<body>
+	<h1>Ride App</h1>
+	<p>Request, accept and complete rides. Backend at <code>/api/*</code>.</p>
+
+	<section class="card">
+		<h2>Request ride</h2>
+		<label>Passenger name</label>
+		<input id="passengerName" placeholder="Jane Doe" />
+		<label>Origin</label>
+		<input id="origin" placeholder="123 Main St" />
+		<label>Destination</label>
+		<input id="destination" placeholder="Airport" />
+		<div style="margin-top:10px">
+			<button onclick="requestRide()">Request</button>
+		</div>
+	</section>
+
+	<section class="card">
+		<h2>Accept ride</h2>
+		<label>Ride ID</label>
+		<input id="rideIdAccept" placeholder="ride id" />
+		<label>Driver name</label>
+		<input id="driverName" placeholder="John Driver" />
+		<div style="margin-top:10px">
+			<button onclick="acceptRide()">Accept</button>
+		</div>
+	</section>
+
+	<section class="card">
+		<h2>Complete ride</h2>
+		<label>Ride ID</label>
+		<input id="rideIdComplete" placeholder="ride id" />
+		<div style="margin-top:10px">
+			<button onclick="completeRide()">Complete</button>
+		</div>
+	</section>
+
+	<section class="card">
+		<h2>All rides</h2>
+		<div style="margin-bottom:10px"><button onclick="loadRides()">Refresh</button></div>
+		<div class="list" id="rides"></div>
+	</section>
+
+	<script>
+		async function requestRide() {
+			const payload = {
+				passengerName: document.getElementById('passengerName').value,
+				origin: document.getElementById('origin').value,
+				destination: document.getElementById('destination').value
+			};
+			await fetch('/api/rides/request', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+			loadRides();
+		}
+		async function acceptRide() {
+			const payload = {
+				rideId: document.getElementById('rideIdAccept').value,
+				driverName: document.getElementById('driverName').value
+			};
+			await fetch('/api/rides/accept', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+			loadRides();
+		}
+		async function completeRide() {
+			const payload = { rideId: document.getElementById('rideIdComplete').value };
+			await fetch('/api/rides/complete', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+			loadRides();
+		}
+		async function loadRides() {
+			const res = await fetch('/api/rides');
+			const data = await res.json();
+			const container = document.getElementById('rides');
+			container.innerHTML = '';
+			(data.rides || []).slice().reverse().forEach((r) => {
+				const div = document.createElement('div');
+				div.className = 'card';
+				div.innerHTML = `<div><b>${r.passengerName}</b> <span class="badge">${r.status}</span></div>
+				<div>${r.origin} → ${r.destination}</div>
+				<div style="font-size:12px;color:#555">id: ${r.id}${r.driverName ? ` • driver: ${r.driverName}` : ''}</div>`;
+				container.appendChild(div);
+			});
+		}
+		loadRides();
+	</script>
+</body>
+</html>

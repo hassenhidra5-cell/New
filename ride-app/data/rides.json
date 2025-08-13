@@ -1,0 +1,12 @@
+{
+  "rides": [
+    {
+      "id": "d096c4bc-435a-42cc-843e-3124add33523",
+      "passengerName": "Alice",
+      "origin": "Point A",
+      "destination": "Point B",
+      "status": "requested",
+      "driverName": null
+    }
+  ]
+}
